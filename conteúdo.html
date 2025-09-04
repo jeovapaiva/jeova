@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominando o Terminal: Guia Completo Interativo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Fira+Code:wght@400;500&family=Open+Sans:wght@400;600&display=swap');
+        
+        :root {
+            /* Cores principais baseadas nas imagens de referência */
+            --azul-petroleo: #004d61;
+            --laranja-vibrante: #f37021;
+            --branco: #ffffff;
+            --cinza-claro: #f8f9fa;
+            --cinza-texto: #64748b;
+            --verde-azulado: #00838f;
+            
+            /* Variáveis para tema claro */
+            --bg-color: var(--branco);
+            --text-color: #1e293b;
+            --card-bg: var(--branco);
+            --card-border: #e2e8f0;
+            --terminal-bg: #1e1e2e;
+            --terminal-text: #f8f8f2;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+        }
+        
+        /* Tema escuro */
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e2e8f0;
+            --card-bg: #1e293b;
+            --card-border: #334155;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: all 0.3s ease;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            margin-top: 1.5em;
+            margin-bottom: 0.8em;
+            color: var(--text-color);
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+        
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        a {
+            color: var(--azul-petroleo);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        a:hover {
+            color: var(--laranja-vibrante);
+            text-decoration: underline;
+        }
+        
+        /* Botão de alternância de tema */
+        .theme-switcher {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 0.3rem;
+            display: flex;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .theme-switcher i {
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .theme-switcher .active {
+            background-color: var(--azul-petroleo);
+            color: white;
+        }
+        
+        /* Estilos para o terminal */
+        .terminal-example {
+            background-color: var(--terminal-bg);
+            color: var(--terminal-text);
+            font-family: 'Fira Code', monospace;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .terminal-example .prompt {
+            color: var(--success-color);
+        }
+        
+        .terminal-example .command {
+            color: var(--terminal-text);
+        }
+        
+        .terminal-example .output {
+            color: var(--cinza-texto);
+        }
+        
+        /* Estilos para imagens */
+        .image-container {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--card-border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .image-caption {
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--cinza-texto);
+            font-style: italic;
+        }
+        
+        /* Estilos específicos para cada seção baseados nas imagens de referência */
+        
+        /* Seção 1: Estilo "Valla" - Azul petróleo com imagem */
+        .section-hero {
+            background-color: var(--azul-petroleo);
+            color: var(--branco);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .section-hero h1 {
+            font-size: 3.5rem;
+            color: var(--branco);
+            margin-bottom: 1rem;
+        }
+        
+        .section-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Seção 2: Estilo "Totalmente Digital" - Branco com ícones */
+        .section-what-is {
+            padding: 3rem 2rem;
+            background-color: var(--bg-color);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .feature-icon {
+            color: var(--verde-azulado);
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        
+        .feature-content h3 {
+            color: var(--verde-azulado);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Seção 3: Estilo "Concorrência Direta/Indireta" - Azul petróleo dividido */
+        .section-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 0;
+            margin: 3rem 0;
+        }
+        
+        .comparison-col {
+            padding: 2rem;
+        }
+        
+        .comparison-col:first-child {
+            background-color: var(--bg-color);
+        }
+        
+        .comparison-col:last-child {
+            background-color: var(--azul-petroleo);
+            color: var(--branco);
+        }
+        
+        .comparison-col h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .comparison-col:last-child h2 {
+            color: var(--branco);
+        }
+        
+        .comparison-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .comparison-col:last-child .comparison-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Seção 4: Estilo "Nossos planos de produtos" - Branco */
+        .section-terminal-types {
+            padding: 3rem 2rem;
+            background-color: var(--bg-color);
+        }
+        
+        .terminal-types-container {
+            margin-top: 2rem;
+        }
+        
+        .terminal-type {
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--card-border);
+        }
+        
+        .terminal-type h3 {
+            color: var(--azul-petroleo);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Seção 5: Estilo "Tempo" - Azul petróleo com números */
+        .section-basic-commands {
+            background-color: var(--azul-petroleo);
+            color: var(--branco);
+            padding: 3rem 2rem;
+        }
+        
+        .section-basic-commands h2 {
+            color: var(--branco);
+        }
+        
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .command-category {
+            position: relative;
+        }
+        
+        .command-number {
+            font-size: 3rem;
+            color: var(--laranja-vibrante);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .command-category h3 {
+            color: var(--branco);
+            margin-top: 0;
+        }
+        
+        /* Seção 6: Estilo "Abordagem do Concorrente" - Laranja */
+        .section-tips {
+            background-color: var(--laranja-vibrante);
+            color: var(--branco);
+            padding: 3rem 2rem;
+        }
+        
+        .section-tips h2 {
+            color: var(--branco);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .tip-category h3 {
+            color: var(--branco);
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        
+        /* Seção 7: Estilo "Problemas" - Laranja e branco dividido */
+        .section-challenges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 0;
+        }
+        
+        .challenges-intro {
+            background-color: var(--laranja-vibrante);
+            color: var(--branco);
+            padding: 3rem 2rem;
+        }
+        
+        .challenges-list {
+            background-color: var(--bg-color);
+            padding: 3rem 2rem;
+        }
+        
+        .challenges-intro h2 {
+            color: var(--branco);
+        }
+        
+        .challenge-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .challenge-item h3 {
+            color: var(--azul-petroleo);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Seção 8: Estilo "Recursos Gratuitos" - Branco com grid de ícones */
+        .section-resources {
+            padding: 3rem 2rem;
+            background-color: var(--bg-color);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+        
+        .resources-intro h2 {
+            color: var(--azul-petroleo);
+            margin-top: 0;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 1rem;
+        }
+        
+        .resource-icon {
+            color: var(--azul-petroleo);
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--card-border);
+            transition: transform 0.3s;
+        }
+        
+        .resource-icon:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Seção 9: Estilo "Planejando o Futuro" - Branco com timeline */
+        .section-learning-path {
+            padding: 3rem 2rem;
+            background-color: var(--bg-color);
+        }
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            position: relative;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--card-border);
+            z-index: 1;
+        }
+        
+        .timeline-item {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background-color: var(--bg-color);
+            padding: 0 1rem;
+        }
+        
+        .timeline-year {
+            font-size: 2rem;
+            color: var(--laranja-vibrante);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+        
+        /* Seção 10: Estilo "Soluções" - Branco com ícones laranja */
+        .section-examples {
+            padding: 3rem 2rem;
+            background-color: var(--bg-color);
+        }
+        
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .example-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .example-item:before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--laranja-vibrante);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .example-item h3 {
+            color: var(--azul-petroleo);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Seção 11: Terminal Interativo */
+        .section-interactive {
+            padding: 3rem 2rem;
+            background-color: var(--bg-color);
+        }
+        
+        .terminal-interactive {
+            background-color: var(--terminal-bg);
+            color: var(--terminal-text);
+            font-family: 'Fira Code', monospace;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .terminal-title {
+            font-weight: bold;
+        }
+        
+        .terminal-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .terminal-button.red {
+            background-color: #ff5f56;
+        }
+        
+        .terminal-button.yellow {
+            background-color: #ffbd2e;
+        }
+        
+        .terminal-button.green {
+            background-color: #27c93f;
+        }
+        
+        .terminal-body {
+            min-height: 200px;
+        }
+        
+        .terminal-input {
+            display: flex;
+            margin-top: 1rem;
+        }
+        
+        .terminal-prompt {
+            color: var(--success-color);
+            margin-right: 0.5rem;
+        }
+        
+        .terminal-command-input {
+            background: transparent;
+            border: none;
+            color: var(--terminal-text);
+            font-family: 'Fira Code', monospace;
+            flex-grow: 1;
+            outline: none;
+        }
+        
+        /* Seção 12: Estilo "Conheça a Equipe" - Azul petróleo */
+        .section-glossary {
+            background-color: var(--azul-petroleo);
+            color: var(--branco);
+            padding: 3rem 2rem;
+        }
+        
+        .section-glossary h2 {
+            color: var(--branco);
+            text-align: center;
+        }
+        
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .glossary-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .glossary-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .glossary-term {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .section-comparison,
+            .section-challenges,
+            .section-resources,
+            .section-contact {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .timeline:before {
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                width: 2px;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botão de alternância de tema -->
+    <div class="theme-switcher">
+        <i class="fas fa-sun active" id="light-mode"></i>
+        <i class="fas fa-moon" id="dark-mode"></i>
+    </div>
+
+    <!-- Seção 1: Estilo "Valla" - Azul petróleo com imagem -->
+    <section class="section-hero">
+        <h1>Dominando o Terminal</h1>
+        <p>Seu guia completo para navegar pelo mundo da linha de comando com confiança e produtividade</p>
+        
+    </section>
+
+    <!-- Seção 2: Estilo "Totalmente Digital" - Branco com ícones -->
+    <section class="section-what-is">
+        <h2>O que é Terminal?</h2>
+        <p>O terminal, também conhecido como linha de comando, é uma interface baseada em texto para interagir com o seu computador. Em vez de usar o mouse e elementos gráficos, você digita comandos para realizar tarefas.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Totalmente Digital</h3>
+                    <p>O terminal permite executar todas as suas tarefas computacionais onde estiver, sem precisar de uma interface gráfica.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Fácil de usar</h3>
+                    <p>Apesar da aparência intimidadora inicial, a interface do terminal é simplificada, direta e fácil de usar após o aprendizado básico.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Aberto e acessível</h3>
+                    <p>O terminal pode ser usado com outras contas e permite que os usuários gerenciem todas as suas contas com ele.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Seguro e Protegido</h3>
+                    <p>Temos recursos de segurança fortes e respeitamos os regulamentos para que as contas estejam protegidas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 3: Estilo "Concorrência Direta/Indireta" - Azul petróleo dividido -->
+    <section class="section-comparison">
+        <div class="comparison-col">
+            <h2>Interface Gráfica (GUI)</h2>
+            
+            <div class="comparison-item">
+                <p>Interação visual com elementos gráficos</p>
+            </div>
+            
+            <div class="comparison-item">
+                <p>Fácil para iniciantes</p>
+            </div>
+            
+            <div class="comparison-item">
+                <p>Requer mais recursos do sistema</p>
+            </div>
+            
+            <div class="comparison-item">
+                <p>Limitada para automação</p>
+            </div>
+            
+            <div class="comparison-item">
+                <p>Ideal para tarefas ocasionais</p>
+            </div>
+        </div>
+        
+        <div class="comparison-col">
+            <h2>Linha de Comando (CLI)</h2>
+            
+            <div class="comparison-item">
+                <p>Interação baseada em texto com comandos</p>
+            </div>
+            
+            <div class="comparison-item">
+                <p>Curva de aprendizado inicial</p>
+            </div>
+            
+            <div class="comparison-item">
+                <p>Leve e eficiente</p>
+            </div>
+            
+            <div class="comparison-item">
+                <p>Poderosa para automação</p>
+            </div>
+            
+            <div class="comparison-item">
+                <p>Ideal para tarefas repetitivas</p>
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    <!-- Seção 4: Estilo "Nossos planos de produtos" - Branco -->
+    <section class="section-terminal-types">
+        <h2>Tipos de Terminal</h2>
+        <p>Existem diferentes tipos de terminais disponíveis, dependendo do sistema operacional que você está usando. Cada um tem suas próprias características e comandos específicos.</p>
+        
+        <div class="terminal-types-container">
+            <div class="terminal-type">
+                <h3>Bash/Shell (Linux/Unix)</h3>
+                <p>O Bash (Bourne Again SHell) é o shell padrão na maioria das distribuições Linux e no macOS. É poderoso, flexível e amplamente utilizado em ambientes de desenvolvimento.</p>
+                
+            </div>
+            
+            <div class="terminal-type">
+                <h3>CMD (Windows)</h3>
+                <p>O Prompt de Comando (CMD) é o terminal tradicional do Windows. Embora mais limitado que o Bash, ele permite executar comandos básicos e scripts em sistemas Windows.</p>
+                
+            </div>
+            
+            <div class="terminal-type">
+                <h3>PowerShell (Windows)</h3>
+                <p>O PowerShell é um shell mais moderno e poderoso para Windows, que combina a funcionalidade de linha de comando com scripting orientado a objetos.</p>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 5: Estilo "Tempo" - Azul petróleo com números -->
+    <section class="section-basic-commands">
+        <h2>Comandos Básicos</h2>
+        <p>Aqui estão alguns comandos essenciais que você deve conhecer para começar a usar o terminal com eficiência.</p>
+        
+        
+        
+        <div class="commands-grid">
+            <div class="command-category">
+                <div class="command-number">01</div>
+                <h3>Navegação</h3>
+                <p>Comandos para se movimentar pelo sistema de arquivos:</p>
+                <ul>
+                    <li><code>cd</code> - Mudar de diretório</li>
+                    <li><code>ls</code> - Listar conteúdo do diretório</li>
+                    <li><code>pwd</code> - Mostrar diretório atual</li>
+                </ul>
+            </div>
+            
+            <div class="command-category">
+                <div class="command-number">02</div>
+                <h3>Manipulação de Arquivos</h3>
+                <p>Comandos para trabalhar com arquivos:</p>
+                <ul>
+                    <li><code>touch</code> - Criar arquivo vazio</li>
+                    <li><code>cp</code> - Copiar arquivos</li>
+                    <li><code>mv</code> - Mover ou renomear arquivos</li>
+                    <li><code>rm</code> - Remover arquivos</li>
+                </ul>
+            </div>
+            
+            <div class="command-category">
+                <div class="command-number">03</div>
+                <h3>Sistema</h3>
+                <p>Comandos para gerenciar o sistema:</p>
+                <ul>
+                    <li><code>sudo</code> - Executar como administrador</li>
+                    <li><code>apt/yum</code> - Gerenciar pacotes</li>
+                    <li><code>ps</code> - Listar processos</li>
+                    <li><code>grep</code> - Buscar padrões em texto</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 6: Estilo "Abordagem do Concorrente" - Laranja -->
+    <section class="section-tips">
+        <h2>Dicas e Truques</h2>
+        <p>Aprenda algumas técnicas avançadas para aumentar sua produtividade no terminal.</p>
+        
+        
+        
+        <div class="tips-grid">
+            <div class="tip-category">
+                <h3>Atalhos de Teclado</h3>
+                <p>Domine estes atalhos para trabalhar mais rápido:</p>
+                <ul>
+                    <li>Ctrl+C - Interromper comando atual</li>
+                    <li>Ctrl+L - Limpar a tela</li>
+                    <li>Ctrl+R - Buscar em comandos anteriores</li>
+                    <li>Tab - Autocompletar comandos e nomes de arquivos</li>
+                </ul>
+            </div>
+            
+            <div class="tip-category">
+                <h3>Redirecionamento</h3>
+                <p>Aprenda a redirecionar saídas e entradas:</p>
+                <ul>
+                    <li>comando > arquivo - Redirecionar saída para arquivo</li>
+                    <li>comando >> arquivo - Anexar saída ao arquivo</li>
+                    <li>comando1 | comando2 - Usar saída de um comando como entrada de outro</li>
+                </ul>
+            </div>
+            
+            <div class="tip-category">
+                <h3>Aliases</h3>
+                <p>Crie atalhos para comandos frequentes:</p>
+                <ul>
+                    <li>alias ll='ls -la' - Criar alias para listar arquivos detalhadamente</li>
+                    <li>alias update='sudo apt update && sudo apt upgrade' - Alias para atualizar o sistema</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 7: Estilo "Problemas" - Laranja e branco dividido -->
+    <section class="section-challenges">
+        <div class="challenges-intro">
+            <h2>Desafios</h2>
+            <p>Estes são os desafios enfrentados por muitos ao usar o terminal pela primeira vez.</p>
+        </div>
+        
+        <div class="challenges-list">
+            <h2>Soluções Comuns</h2>
+            
+            
+            
+            <div class="challenge-item">
+                <h3>Comandos não encontrados</h3>
+                <p>Se um comando não for encontrado, verifique se está instalado ou se o caminho está no PATH do sistema.</p>
+            </div>
+            
+            <div class="challenge-item">
+                <h3>Permissões negadas</h3>
+                <p>Use 'sudo' para executar comandos que requerem privilégios administrativos, ou ajuste as permissões com 'chmod'.</p>
+            </div>
+            
+            <div class="challenge-item">
+                <h3>Sintaxe incorreta</h3>
+                <p>Consulte a documentação com 'man comando' ou 'comando --help' para entender a sintaxe correta.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 8: Estilo "Recursos Gratuitos" - Branco com grid de ícones -->
+    <section class="section-resources">
+        <div class="resources-intro">
+            <h2>Recursos e Ferramentas</h2>
+            <p>Use estas ferramentas e recursos gratuitos para aprimorar sua experiência com o terminal.</p>
+            
+            
+        </div>
+        
+        <div class="resources-grid">
+            <div class="resource-icon"><i class="fas fa-terminal"></i></div>
+            <div class="resource-icon"><i class="fas fa-code"></i></div>
+            <div class="resource-icon"><i class="fas fa-book"></i></div>
+            <div class="resource-icon"><i class="fas fa-server"></i></div>
+            <div class="resource-icon"><i class="fas fa-cloud"></i></div>
+            <div class="resource-icon"><i class="fas fa-cogs"></i></div>
+            <div class="resource-icon"><i class="fas fa-file-code"></i></div>
+            <div class="resource-icon"><i class="fas fa-database"></i></div>
+            <div class="resource-icon"><i class="fas fa-laptop-code"></i></div>
+            <div class="resource-icon"><i class="fas fa-network-wired"></i></div>
+            <div class="resource-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="resource-icon"><i class="fas fa-bug"></i></div>
+            <div class="resource-icon"><i class="fas fa-project-diagram"></i></div>
+            <div class="resource-icon"><i class="fas fa-sitemap"></i></div>
+            <div class="resource-icon"><i class="fas fa-file-archive"></i></div>
+            <div class="resource-icon"><i class="fas fa-search"></i></div>
+            <div class="resource-icon"><i class="fas fa-key"></i></div>
+            <div class="resource-icon"><i class="fas fa-user-secret"></i></div>
+        </div>
+    </section>
+
+    <!-- Seção 9: Estilo "Planejando o Futuro" - Branco com timeline -->
+    <section class="section-learning-path">
+        <h2>Linha do Tempo de Aprendizado</h2>
+        <p>Siga esta linha do tempo para dominar o terminal de forma progressiva.</p>
+        
+        
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">Semana 1</div>
+                <div class="timeline-desc">Comandos básicos de navegação e manipulação de arquivos</div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">Semana 2</div>
+                <div class="timeline-desc">Redirecionamento, pipes e filtros de texto</div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">Semana 3</div>
+                <div class="timeline-desc">Scripts básicos e automação de tarefas</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 10: Estilo "Soluções" - Branco com ícones laranja -->
+    <section class="section-examples">
+        <h2>Exemplos Práticos</h2>
+        <p>O terminal deseja tornar o uso da linha de comando seguro e fácil.</p>
+        
+        
+        
+        <div class="examples-grid">
+            <div class="example-item">
+                <h3>Backup de arquivos</h3>
+                <p>Crie backups automatizados de seus arquivos importantes usando scripts de shell.</p>
+                <code>tar -czvf backup.tar.gz /caminho/para/arquivos</code>
+            </div>
+            
+            <div class="example-item">
+                <h3>Monitoramento de sistema</h3>
+                <p>Use comandos como 'top', 'htop' e 'ps' para monitorar o desempenho do seu sistema.</p>
+                <code>htop</code>
+            </div>
+            
+            <div class="example-item">
+                <h3>Gerenciamento de pacotes</h3>
+                <p>Instale, atualize e remova software facilmente com gerenciadores de pacotes.</p>
+                <code>sudo apt update && sudo apt upgrade</code>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 11: Terminal Interativo -->
+    <section class="section-interactive">
+        <h2>Terminal Interativo</h2>
+        <p>Experimente comandos básicos neste terminal simulado.</p>
+        
+        <div class="terminal-interactive">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <div class="terminal-button red"></div>
+                    <div class="terminal-button yellow"></div>
+                    <div class="terminal-button green"></div>
+                </div>
+                <div class="terminal-title">Terminal</div>
+                <div></div>
+            </div>
+            
+            <div class="terminal-body" id="terminal-output">
+                <div>Bem-vindo ao terminal simulado! Digite um comando abaixo.</div>
+                <div>Tente: ls, pwd, echo "Olá Mundo", clear</div>
+            </div>
+            
+            <div class="terminal-input">
+                <span class="terminal-prompt">$</span>
+                <input type="text" class="terminal-command-input" id="terminal-command" placeholder="Digite um comando...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 12: Estilo "Conheça a Equipe" - Azul petróleo -->
+    <section class="section-glossary">
+        <h2>Glossário de Termos</h2>
+        
+        <div class="glossary-grid">
+            <div class="glossary-card">
+                <div class="glossary-term">Shell</div>
+                <p>Programa que interpreta comandos e age como intermediário entre o usuário e o kernel do sistema operacional.</p>
+            </div>
+            
+            <div class="glossary-card">
+                <div class="glossary-term">CLI</div>
+                <p>Command Line Interface (Interface de Linha de Comando) - Método de interação com programas de computador onde o usuário emite comandos para o programa na forma de linhas de texto.</p>
+            </div>
+            
+            <div class="glossary-card">
+                <div class="glossary-term">Diretório</div>
+                <p>Equivalente a uma pasta em uma interface gráfica, é um local onde arquivos são armazenados.</p>
+            </div>
+            
+            <div class="glossary-card">
+                <div class="glossary-term">Path</div>
+                <p>Caminho que indica a localização de um arquivo ou diretório no sistema de arquivos.</p>
+            </div>
+            
+            <div class="glossary-card">
+                <div class="glossary-term">Pipe</div>
+                <p>Representado pelo símbolo |, permite redirecionar a saída de um comando para a entrada de outro.</p>
+            </div>
+            
+            <div class="glossary-card">
+                <div class="glossary-term">Sudo</div>
+                <p>"Superuser Do" - Comando que permite executar tarefas que requerem permissões administrativas ou de root.</p>
+            </div>
+        </div>
+        
+        
+    </section>
+
+    <!-- Seção de Resumo -->
+    <section class="section-what-is">
+        <h2>Recapitulando: O Essencial para Guardar</h2>
+        
+        
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-keyboard"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Eficiência</h3>
+                    <p>O terminal permite realizar tarefas de forma mais rápida e eficiente que interfaces gráficas, especialmente para operações em lote.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Automação</h3>
+                    <p>Scripts de shell permitem automatizar tarefas repetitivas, economizando tempo e reduzindo erros.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Versatilidade</h3>
+                    <p>O terminal oferece acesso a uma vasta gama de ferramentas e utilitários para praticamente qualquer tarefa.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Aprendizado Contínuo</h3>
+                    <p>Dominar o terminal é uma jornada de aprendizado contínuo, com sempre algo novo para descobrir e aprimorar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Alternância de tema claro/escuro
+        const lightModeBtn = document.getElementById('light-mode');
+        const darkModeBtn = document.getElementById('dark-mode');
+        
+        lightModeBtn.addEventListener('click', () => {
+            document.body.classList.remove('dark-mode');
+            lightModeBtn.classList.add('active');
+            darkModeBtn.classList.remove('active');
+        });
+        
+        darkModeBtn.addEventListener('click', () => {
+            document.body.classList.add('dark-mode');
+            darkModeBtn.classList.add('active');
+            lightModeBtn.classList.remove('active');
+        });
+        
+        // Terminal interativo simulado
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalCommand = document.getElementById('terminal-command');
+        
+        terminalCommand.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const command = this.value;
+                
+                // Adicionar comando ao output
+                const commandLine = document.createElement('div');
+                commandLine.innerHTML = `<span class="terminal-prompt">$</span> ${command}`;
+                terminalOutput.appendChild(commandLine);
+                
+                // Processar comando
+                let output = '';
+                
+                switch(command.trim()) {
+                    case 'ls':
+                        output = 'documentos  downloads  imagens  música  vídeos';
+                        break;
+                    case 'pwd':
+                        output = '/home/usuario';
+                        break;
+                    case 'clear':
+                        terminalOutput.innerHTML = '';
+                        this.value = '';
+                        return;
+                    case 'date':
+                        output = new Date().toString();
+                        break;
+                    case 'help':
+                        output = 'Comandos disponíveis: ls, pwd, clear, date, help, echo';
+                        break;
+                    default:
+                        if (command.trim().startsWith('echo ')) {
+                            output = command.trim().substring(5);
+                        } else if (command.trim()) {
+                            output = `${command}: comando não encontrado`;
+                        }
+                }
+                
+                // Adicionar output ao terminal
+                if (output) {
+                    const outputLine = document.createElement('div');
+                    outputLine.textContent = output;
+                    terminalOutput.appendChild(outputLine);
+                }
+                
+                // Limpar input e rolar para o final
+                this.value = '';
+                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>
